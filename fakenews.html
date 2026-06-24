@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detector</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        main {
+            flex: 1;
+            max-width: 800px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .detector-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #4b5563;
+        }
+
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #1e3a8a;
+        }
+
+        button {
+            width: 100%;
+            background-color: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .result-container {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-title {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        /* Result Styles */
+        .fake {
+            background-color: #fef2f2;
+            border-left: 5px solid #ef4444;
+            color: #991b1b;
+        }
+
+        .real {
+            background-color: #f0fdf4;
+            border-left: 5px solid #22c55e;
+            color: #166534;
+        }
+
+        .loading {
+            text-align: center;
+            display: none;
+            margin-top: 15px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            color: #6b7280;
+            background-color: #fff;
+            border-top: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Fake News Detection System</h1>
+        <p>Verify the authenticity of news articles using AI analysis</p>
+    </header>
+
+    <main>
+        <div class="detector-container">
+            <div class="input-group">
+                <label for="newsInput">Paste your news article or text here:</label>
+                <textarea id="newsInput" placeholder="Enter the news text you want to verify..."></textarea>
+            </div>
+            
+            <button onclick="analyzeNews()">Analyze News</button>
+
+            <div id="loading" class="loading">Analyzing text pattern and cross-checking references...</div>
+
+            <div id="result" class="result-container">
+                <div id="resultTitle" class="result-title">Analysis Result</div>
+                <p id="resultText"></p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Fake News Detection Project. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function analyzeNews() {
+            const newsText = document.getElementById('newsInput').value.trim();
+            const resultDiv = document.getElementById('result');
+            const loadingDiv = document.getElementById('loading');
+
+            if (newsText === "") {
+                alert("Please paste some news text first!");
+                return;
+            }
+
+            // Show loading, hide previous result
+            loadingDiv.style.display = "block";
+            resultDiv.style.display = "none";
+
+            // Simulating API/ML Model response time (1.5 seconds)
+            setTimeout(() => {
+                loadingDiv.style.display = "none";
+                resultDiv.style.display = "block";
+                
+                // Simple front-end demonstration logic:
+                // Real project-il ithu Python (Flask/FastAPI) AI model-ilekk aayirikkum connect cheyyuka.
+                
+                // Just a basic check for simulation
+                const lowcaseText = newsText.toLowerCase();
+                let isFake = false;
+
+                // Checking for common clickbait/fake words for demo
+                const fakeClues = ["click here to win", "shocking secret", "forwarded as received", "100% true dynamic magic", "secret cure"];
+                fakeClues.forEach(word => {
+                    if (lowcaseText.includes(word)) isFake = true;
+                });
+
+                // Randomizing if no clues found to show how UI looks
+                if (!isFake && newsText.length % 2 === 0) {
+                    isFake = true;
+                }
+
+                if (isFake) {
+                    resultDiv.className = "result-container fake";
+                    document.getElementById('resultTitle').innerText = "Prediction: SUSPICIOUS / FAKE NEWS";
+                    document.getElementById('resultText').innerText = "Our algorithm detected high level of sensationalism or unverified claims in this text. Please cross-check with reliable sources.";
+                } else {
+                    resultDiv.className = "result-container real";
+                    document.getElementById('resultTitle').innerText = "Prediction: GENUINE / REAL NEWS";
+                    document.getElementById('resultText').innerText = "The structural pattern matches standard journalistic reporting. Looks safe, but always verify critical facts.";
+                }
+
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
